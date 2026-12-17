@@ -57,9 +57,13 @@ _ai = AIPlayer()
 # Claim-window timeout in seconds (shown as countdown in the UI)
 CLAIM_TIMEOUT = 30.0
 
-# Maximum chip unit per hand (caps at 7+ fan). Each fan doubles the unit:
-# 1 fan → 1 chip, 2 → 2, 3 → 4, 4 → 8, 5 → 16, 6 → 32, 7+ → 64.
-CHIP_CAP = 64
+# Half-spicy (半辣上) chip unit table, common in Hong Kong casual/home games.
+# 3→8, 4→16, 5→24, 6→32, 7→48, 8→64, 9→96, 10→128, 13→384
+HALF_SPICY = {
+    3: 8, 4: 16, 5: 24, 6: 32, 7: 48, 8: 64,
+    9: 96, 10: 128, 11: 192, 12: 256, 13: 384
+}
+CHIP_CAP = 384
 
 # AI action delay range (seconds) – makes AI feel natural
 AI_DELAY_MIN = 0.2
@@ -593,7 +597,7 @@ async def _handle_game_over(room_id: str) -> None:
 
     # 2. Han-based win payment
     if winner_idx is not None and gs.han_total > 0:
-        unit = min(CHIP_CAP, 2 ** (gs.han_total - 1))
+        unit = HALF_SPICY.get(gs.han_total, min(CHIP_CAP, 2 ** (gs.han_total - 1)))
         dealer_idx = gs.dealer_idx
 
         def _pay(payer_idx: int) -> int:

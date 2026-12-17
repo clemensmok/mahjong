@@ -1,0 +1,15 @@
+# Synology Container Manager 用
+# 1. 將整個 repo 放到 /volume1/docker/mahjong
+# 2. Container Manager → 建立應用程式 → 選呢個 yml
+# 3. 瀏覽器開 NAS_IP:8080
+
+services:
+  mahjong:
+    build: .
+    container_name: hk-mahjong
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - PYTHONUNBUFFERED=1
